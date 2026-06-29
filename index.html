@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Health Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="authPanel" class="auth-panel" aria-live="polite">
+    <div class="auth-card">
+      <div class="auth-header">
+        <p class="eyebrow">Personal Health Tracker</p>
+        <h1>Welcome back</h1>
+        <p class="auth-subtitle">Create an account or sign in to protect your wellness progress.</p>
+      </div>
+
+      <div class="auth-toggle" role="tablist" aria-label="Authentication mode">
+        <button id="showLoginBtn" class="auth-toggle-btn active" type="button">Log in</button>
+        <button id="showRegisterBtn" class="auth-toggle-btn" type="button">Sign up</button>
+      </div>
+
+      <p id="authMessage" class="auth-message">Please sign in to continue.</p>
+
+      <form id="loginForm" class="auth-form">
+        <label>
+          Username
+          <input id="loginUsername" type="text" placeholder="Enter your username" required />
+        </label>
+        <label>
+          Password
+          <input id="loginPassword" type="password" placeholder="Enter your password" required />
+        </label>
+        <button type="submit" class="primary-btn auth-submit">Log in</button>
+        <p class="forgot-password">
+          <button id="showResetBtn" class="text-btn" type="button">Forgot password?</button>
+        </p>
+      </form>
+
+      <form id="resetForm" class="auth-form hidden">
+        <label>
+          Username
+          <input id="resetUsername" type="text" placeholder="Enter your username" required />
+        </label>
+        <label>
+          Email
+          <input id="resetEmail" type="email" placeholder="Enter your registered email" required />
+        </label>
+        <label>
+          New password
+          <input id="resetPassword" type="password" placeholder="Enter a new password" required />
+        </label>
+        <label>
+          Confirm password
+          <input id="resetPasswordConfirm" type="password" placeholder="Confirm new password" required />
+        </label>
+        <button type="submit" class="primary-btn auth-submit">Reset password</button>
+        <p id="resetMessage" class="reset-message" aria-live="polite"></p>
+        <p class="forgot-password">
+          <button id="showLoginFromResetBtn" class="text-btn" type="button">Return to login</button>
+        </p>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <label>
+          Email
+          <input id="registerEmail" type="email" placeholder="name@example.com" required />
+        </label>
+        <label>
+          Full name
+          <input id="registerFullName" type="text" placeholder="Your full name" required />
+        </label>
+        <label>
+          Username
+          <input id="registerUsername" type="text" placeholder="Choose a username" required />
+        </label>
+        <label>
+          Password
+          <input id="registerPassword" type="password" placeholder="Create a password" required />
+        </label>
+        <button type="submit" class="primary-btn auth-submit">Create account</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell" hidden>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Personal Health Tracker</p>
+        <h1>Optimize your wellness</h1>
+        <p class="subtitle">Use the sidebar to move between tracking, goals, analytics, and history.</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="menuToggle" class="hamburger-btn" type="button" aria-label="Open navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="user-pill">
+          <span id="currentUserName">User</span>
+          <button id="logoutBtn" class="ghost-btn mini-btn" type="button">Log out</button>
+        </div>
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">🌙</button>
+      </div>
+    </header>
+
+    <div class="dashboard-layout">
+      <aside class="sidebar" aria-label="Dashboard navigation">
+        <div class="sidebar-brand">
+          <strong>Health Hub</strong>
+          <span>Dashboard</span>
+        </div>
+        <nav class="sidebar-nav" aria-label="Main dashboard pages">
+          <button type="button" class="sidebar-btn active" data-page="overview">Overview</button>
+          <button type="button" class="sidebar-btn" data-page="track">Track</button>
+          <button type="button" class="sidebar-btn" data-page="goals">Goals</button>
+          <button type="button" class="sidebar-btn" data-page="analytics">Analytics</button>
+          <button type="button" class="sidebar-btn" data-page="history">History</button>
+        </nav>
+      </aside>
+
+      <main class="dashboard-content">
+        <section id="pageOverview" class="page-panel">
+          <section class="summary-grid" aria-label="Health summary cards">
+            <article class="card summary-card">
+              <p class="card-label">Weight</p>
+              <h2 id="weightSummary">-- kg</h2>
+              <p class="card-note" id="weightProgress">No recent entry yet</p>
+            </article>
+            <article class="card summary-card">
+              <p class="card-label">Hydration</p>
+              <h2 id="waterSummary">-- L</h2>
+              <p class="card-note" id="waterProgress">Goal progress</p>
+            </article>
+            <article class="card summary-card">
+              <p class="card-label">Sleep</p>
+              <h2 id="sleepSummary">-- hrs</h2>
+              <p class="card-note" id="sleepProgress">Recovery status</p>
+            </article>
+            <article class="card summary-card">
+              <p class="card-label">Mood</p>
+              <h2 id="moodSummary">--/5</h2>
+              <p class="card-note" id="moodProgress">Daily wellbeing</p>
+            </article>
+          </section>
+        </section>
+
+        <section id="pageTrack" class="page-panel hidden">
+          <article class="card tracker-card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Daily Log</p>
+                <h2>Track today</h2>
+              </div>
+              <p id="todayTimestamp" class="mini-text"></p>
+            </div>
+
+            <form id="entryForm" class="form-grid">
+              <label>
+                Date
+                <input type="date" id="entryDate" required />
+              </label>
+              <label>
+                Weight (kg)
+                <input type="number" id="entryWeight" min="30" max="250" step="0.1" placeholder="70.2" />
+              </label>
+              <label>
+                Water (L)
+                <input type="number" id="entryWater" min="0" max="10" step="0.1" placeholder="2.5" />
+              </label>
+              <label>
+                Calories
+                <input type="number" id="entryCalories" min="0" max="5000" step="1" placeholder="1800" />
+              </label>
+              <label>
+                Sleep (hrs)
+                <input type="number" id="entrySleep" min="0" max="16" step="0.1" placeholder="7.5" />
+              </label>
+              <label>
+                Mood
+                <select id="entryMood">
+                  <option value="">Select mood</option>
+                  <option value="5">Excellent</option>
+                  <option value="4">Good</option>
+                  <option value="3">Okay</option>
+                  <option value="2">Low</option>
+                  <option value="1">Stressful</option>
+                </select>
+              </label>
+              <label class="full-width">
+                Activity & notes
+                <textarea id="entryNotes" rows="3" placeholder="Gym, walk, meal notes..."></textarea>
+              </label>
+
+              <div class="form-actions full-width">
+                <button type="submit" class="primary-btn">Save entry</button>
+                <button type="button" id="clearData" class="ghost-btn">Reset tracker</button>
+              </div>
+            </form>
+          </article>
+        </section>
+
+        <section id="pageGoals" class="page-panel hidden">
+          <article class="card goals-card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Goals & progress</p>
+                <h2>Healthy targets</h2>
+              </div>
+            </div>
+            <form id="goalsForm" class="form-grid">
+              <label>
+                Target weight (kg)
+                <input type="number" id="goalWeight" min="30" max="250" step="0.1" placeholder="68.0" />
+              </label>
+              <label>
+                Daily water goal (L)
+                <input type="number" id="goalWater" min="0" max="10" step="0.1" placeholder="2.8" />
+              </label>
+              <label>
+                Sleep goal (hrs)
+                <input type="number" id="goalSleep" min="0" max="12" step="0.1" placeholder="8" />
+              </label>
+              <label>
+                Daily calorie goal
+                <input type="number" id="goalCalories" min="0" max="5000" step="1" placeholder="2000" />
+              </label>
+              <label class="full-width">
+                Custom wellness note
+                <input type="text" id="goalNote" placeholder="Focus, consistency, energy..." />
+              </label>
+              <div class="form-actions full-width">
+                <button type="submit" class="primary-btn">Update goals</button>
+              </div>
+            </form>
+            <div class="goal-summary" aria-live="polite">
+              <p><strong>Next milestone:</strong> <span id="goalSummary">Add some entries to visualize progress.</span></p>
+            </div>
+          </article>
+        </section>
+
+        <section id="pageAnalytics" class="page-panel hidden">
+          <article class="card analytics-card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Analytics</p>
+                <h2>7-day trends</h2>
+              </div>
+            </div>
+            <div class="chart-grid">
+              <div class="chart-card">
+                <p>Hydration</p>
+                <canvas id="waterChart" width="600" height="260"></canvas>
+              </div>
+              <div class="chart-card">
+                <p>Sleep</p>
+                <canvas id="sleepChart" width="600" height="260"></canvas>
+              </div>
+              <div class="chart-card">
+                <p>Calories</p>
+                <canvas id="caloriesChart" width="600" height="260"></canvas>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section id="pageHistory" class="page-panel hidden">
+          <section class="history-section card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">History</p>
+                <h2>Recent entries</h2>
+              </div>
+              <span id="entryCount" class="mini-text"></span>
+            </div>
+            <div class="history-table-wrapper">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Weight</th>
+                    <th>Water</th>
+                    <th>Calories</th>
+                    <th>Sleep</th>
+                    <th>Mood</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="historyBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
